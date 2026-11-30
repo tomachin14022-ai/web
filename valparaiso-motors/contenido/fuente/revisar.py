@@ -86,7 +86,16 @@ def revisar_pieza(fecha, gid, g, extra):
             falla(gid, "R05 frase larga", f"{n} palabras: «{frase[:90]}…»")
     # R06 · texto en pantalla corto (se lee en un celular)
     for e in escenas:
-        if e[3] and e[3] != LEGAL and len(e[3]) > (130 if es_carrusel else 62):
+        if es_carrusel:
+            grande = re.search(r"GRANDE: ([^|]*)", e[3] or "")
+            chico = re.search(r"CHICO: ([^|]*)", e[3] or "")
+            if not grande:
+                falla(gid, "R06 placa sin título", f"{e[0]}: falta el GRANDE")
+            elif len(grande.group(1).strip()) > 45:
+                falla(gid, "R06 título largo", f"{e[0]}: {len(grande.group(1).strip())} letras en el GRANDE")
+            if chico and len(chico.group(1).strip()) > 190:
+                falla(gid, "R06 texto largo", f"{e[0]}: {len(chico.group(1).strip())} letras en el CHICO")
+        elif e[3] and e[3] != LEGAL and len(e[3]) > 62:
             falla(gid, "R06 texto en pantalla largo", f"{e[0]}: {len(e[3])} letras")
     # R07 · el nombre del auto llega tarde (no en el primer 40 % del video)
     if producto and not es_carrusel and tiempos[-1]:
@@ -114,7 +123,12 @@ def revisar_pieza(fecha, gid, g, extra):
         falla(gid, "R09 sedán al principio", "dice 'sedán' en los primeros 10 s del Eado")
     # R10 · legal: si hay precio, cuota, tasa o CFT, va la placa legal
     if re.search(r"precio en pesos|\$\s?\[PRECIO|\d+ cuotas|cuotas de|TNA|CFT|tasa (fija )?0|tasa cero|\banticipo\b", voz + " " + pantalla, re.I) and g["objetivo"] != "Entretener":
-        if not any(e[3] == LEGAL for e in escenas) and "Legal completo" not in g["descripcion"]:
+        if es_carrusel:
+            con_precio = [e for e in escenas if re.search(r"\$\[|CUOTAS DE|cuotas de", e[3] or "")]
+            sin_legal = [e[0] for e in con_precio if "CONSULTE EN" not in e[3] or "CFTEA" not in e[3]]
+            if sin_legal or "CONSULTE EN" not in g["descripcion"]:
+                falla(gid, "R10 legal", f"placas con precio sin legal completo: {', '.join(sin_legal) or 'descripción'}")
+        elif not any(e[3] == LEGAL for e in escenas) and "Legal completo" not in g["descripcion"]:
             falla(gid, "R10 legal", "habla de precio o cuota sin placa legal")
     # R11 · lo honesto: las piezas de producto dicen una limitación en voz alta
     if producto and not evento and not es_carrusel:
@@ -209,6 +223,37 @@ def revisar():
             falla(gid, "R30 gancho B", f"superlativo sin prueba: «{gb}»")
         if len(gb.replace("[PRECIO EN PESOS]", "$00.000.000")) > 70:
             falla(gid, "R30 gancho B", f"{len(gb)} letras: no entra grande en el cuadro 0")
+    # R31 · la palabra clave es la misma en el comentario fijado, el mensaje de WhatsApp y la descripción
+    for fecha, hora, formato, gid, extra in P.PUBLICA:
+        g = C.pieza_del_dia(gid, extra)
+        k = g.get("codigo")
+        if not k:
+            continue
+        for campo in ("fijado", "mensaje", "descripcion"):
+            if not re.search(rf"\b{re.escape(k)}\b", g.get(campo) or ""):
+                falla(gid, "R31 palabra clave", f"{k} no está en {campo}")
+        otras = set(re.findall(r"[Cc]oment[aá] ([A-ZÁÉÍÓÚ0-9]{3,})", g["descripcion"] + " ".join(e[1] + " " + e[3] for e in g["escenas"]))) - {k}
+        if otras:
+            falla(gid, "R31 palabra clave", f"pide comentar otra palabra: {', '.join(sorted(otras))}")
+    # R32 · la descripción, con el legal y los hashtags, entra en Instagram (2.200 letras)
+    for fecha, hora, formato, gid, extra in P.PUBLICA:
+        g = C.pieza_del_dia(gid, extra)
+        largo = len(g["descripcion"]) + len(g.get("hashtags", "")) + (len(LEGAL) if "[Legal completo" in g["descripcion"] else 0)
+        if largo > 2200:
+            falla(gid, "R32 descripción larga", f"{largo} letras con el legal y los hashtags")
+    # R33 · ninguna pieza con precio sale antes de que esté la página de condiciones
+    pagina = min((f for f, items in P.T.items() for r, t in items if "valparaisomotors.com.ar/condiciones" in t), default=None)
+    for fecha, hora, formato, gid, extra in P.PUBLICA:
+        g = C.pieza_del_dia(gid, extra)
+        con_precio = any(e[3] == LEGAL or "CONSULTE EN" in (e[3] or "") for e in g["escenas"]) or "[Legal completo" in g["descripcion"]
+        if con_precio and (pagina is None or fecha <= pagina):
+            falla(gid, "R33 página de condiciones", f"sale el {fecha:%d/%m} con precio y la página de condiciones no está antes")
+    # R34 · los códigos de los links de historias existen (una palabra del calendario o BIO)
+    codigos = set(P.CODIGO.values()) | {"BIO"}
+    for fecha, hora, formato, gid, extra in P.PUBLICA:
+        for c in re.findall(r"código (\w+)", extra.get("historia", "")):
+            if c not in codigos:
+                falla(gid, "R34 código de historia", f"{c} no es una palabra del calendario")
     # R26 · una sola salida fuera del local por día de grabación
     for f, items in P.GRABA.items():
         fuera = [gid for gid, nota in items if gid != "—" and re.search(r"campo|corralón|viaje|cochera real|electricista", (nota + " " + C.GUION[gid]["tomas"]).lower())]

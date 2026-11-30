@@ -28,45 +28,64 @@ CARRUSEL = "Carrusel (Instagram + Facebook)"
 
 # ---------------------------------------------------------------- piezas que no están en el banco
 CAR1 = v("CAR1", "¿Cuál se enchufa y cuál no? Los autos del salón", "Educar", TODOS, "Carrusel de clasificar",
-         "Siete autos del salón en tres grupos: los que se enchufan, los que nunca se enchufan y los que solo se enchufan.",
+         "Ocho autos del salón en tres grupos: los que se enchufan y también usan nafta, los que nunca se enchufan y los que solo usan enchufe. La placa 8 dice cuál te conviene.",
          "Carrusel 1080x1350 · 10 placas", "Sin personas (fotos propias del salón)",
-         "¿CUÁL SE ENCHUFA? 7 AUTOS, 3 RESPUESTAS", "",
-         [("Placa 1", "", "Los 7 autos en fila en el salón, foto propia, fondo limpio.", "¿CUÁL SE ENCHUFA? 7 AUTOS, 3 RESPUESTAS · deslizá →", ""),
-          ("Placa 2", "", "Ícono de enchufe grande en bordó.", "SE ENCHUFAN (HÍBRIDOS ENCHUFABLES): EL DÍA A DÍA EN ELÉCTRICO Y, SI SE ACABA LA BATERÍA, SIGUEN A NAFTA", ""),
-          ("Placa 3", "", "Eado Plus recortado de foto propia.", "CHANGAN EADO PLUS · HASTA 132 KM SIN NAFTA* · *según la marca, ciclo NEDC (de laboratorio)", ""),
-          ("Placa 4", "", "CS55 Plus y Deepal S05 juntos.", "CHANGAN CS55 PLUS · DEEPAL S05 · SE CARGAN EN TU CASA · S05: 100 KM O MÁS* (LEV2, según la marca)", ""),
-          ("Placa 5", "", "Ícono de enchufe tachado.", "NUNCA SE ENCHUFAN (HÍBRIDOS): SE CARGAN SOLOS AL FRENAR · GWM ORA 05 · HAVAL H6 PRO HEV · HAVAL JOLION HEV", ""),
-          ("Placa 6", "", "H6 en la ciudad.", "DATO: LA H6 GASTA 4,3 L CADA 100 KM EN CIUDAD Y 5,8 EN RUTA* · *según la marca", ""),
-          ("Placa 7", "", "Ícono de rayo.", "SOLO SE ENCHUFAN (ELÉCTRICOS): CERO NAFTA · GWM ORA 03 · JMEV EASY 3 · LOS DOS HICIERON ~285 KM EN PRUEBAS DE LA PRENSA", ""),
-          ("Placa 8", "", "Tres íconos: cochera, ciudad, ruta.", "¿CUÁL TE CONVIENE? COCHERA + CIUDAD → ENCHUFABLE O ELÉCTRICO · SIN COCHERA → HÍBRIDO", ""),
-          ("Placa 9", "", "Fondo bordó, letras blancas.", "LO HONESTO: SI NO TENÉS DÓNDE CARGARLO, UN ENCHUFABLE NO TE CONVIENE", ""),
-          ("Placa 10", "", "Logo chico, fondo papel.", "PEDINOS PRECIO Y FINANCIACIÓN · COMENTÁ TIPO", "")],
-         "Fotos propias de los 7 autos (mismo encuadre de 3/4 de frente, fondo limpio, sin patentes) · íconos simples.",
-         "¿Cuál se enchufa y cuál no? Se enchufan (híbridos enchufables): Changan Eado Plus, CS55 Plus y Deepal S05. Nunca se enchufan (híbridos): GWM ORA 05, Haval H6 PRO HEV y Jolion HEV. Solo se enchufan (eléctricos): GWM ORA 03 y JMEV Easy 3. Datos según las marcas y pruebas de Parabrisas. Guardalo para cuando cambies el auto. Si querés precio y cuota, comentá TIPO. Córdoba.",
+         "¿CUÁL SE ENCHUFA Y CUÁL NO?", "",
+         [("Placa 1", "", "Portada: los 8 autos recortados en dos filas de 4 sobre fondo papel (fotos propias, mismo ángulo de 3/4 de frente). El título arriba, en el centro.",
+           "GRANDE: ¿CUÁL SE ENCHUFA Y CUÁL NO? | CHICO: 8 autos del salón, 3 grupos. En la placa 8, cuál te conviene a vos.", ""),
+          ("Placa 2", "", "Ícono grande de enchufe + ícono de surtidor, en bordó, sobre fondo papel.",
+           "GRANDE: SE ENCHUFAN Y TAMBIÉN USAN NAFTA | CHICO: Híbridos enchufables. El día a día lo hacés en eléctrico, con lo que cargaste en tu casa. Si se acaba la batería, siguen a nafta.", ""),
+          ("Placa 3", "", "Eado Plus recortado de foto propia, grande; un enchufe chico al lado de la tapa de carga.",
+           "GRANDE: CHANGAN EADO PLUS | CHICO: Hasta 132 km sin usar nafta* | LETRA CHICA: *Según la marca, ciclo NEDC (de laboratorio). En la calle hace menos.", ""),
+          ("Placa 4", "", "CS55 Plus y Deepal S05 recortados, uno al lado del otro.",
+           "GRANDE: CHANGAN CS55 PLUS · DEEPAL S05 | CHICO: Dos SUV que se cargan en tu casa. La S05: 100 km o más en eléctrico* | LETRA CHICA: *Según la marca, ciclo LEV2.", ""),
+          ("Placa 5", "", "Ícono de enchufe tachado en bordó + los 3 autos recortados en fila.",
+           "GRANDE: NUNCA SE ENCHUFAN | CHICO: Híbridos. La batería es chica y se carga sola: al frenar y con el motor. GWM ORA 05 · Haval H6 PRO HEV · Haval Jolion HEV.", ""),
+          ("Placa 6", "", "H6 recortada; dos bidones dibujados, uno chico (ciudad) y uno más grande (ruta).",
+           "GRANDE: GASTA MENOS EN LA CIUDAD QUE EN LA RUTA | CHICO: Haval H6 PRO HEV: 4,3 litros cada 100 km en ciudad y 5,8 en ruta* | LETRA CHICA: *Según la marca.", ""),
+          ("Placa 7", "", "Ícono de rayo en bordó + ORA 03 y Easy 3 recortados.",
+           "GRANDE: SOLO ENCHUFE, CERO NAFTA | CHICO: Eléctricos: GWM ORA 03 · JMEV Easy 3. Los dos hicieron unos 285 km por carga en pruebas de la prensa* | LETRA CHICA: *Parabrisas, 2026. Las marcas declaran 310 km (WLTP) y 330 km (CLTC).", ""),
+          ("Placa 8", "", "Tres filas, cada una con su ícono (casa con cochera y edificios / casa con cochera y ruta / auto en la calle) y una flecha al grupo.",
+           "GRANDE: ¿CUÁL TE CONVIENE? | CHICO: Cochera y casi todo ciudad → eléctrico · Cochera y también ruta → enchufable · Sin cochera → el que nunca se enchufa.", ""),
+          ("Placa 9", "", "Fondo bordó #801628, letras blancas.",
+           "GRANDE: LO HONESTO | CHICO: Los km de la ficha son de laboratorio: en la calle se hace menos. Por eso te mostramos también lo que midió la prensa.", ""),
+          ("Placa 10", "", "Fondo papel. Botón bordó con letras blancas; ícono del avión de papel; logo negro chico abajo, sin caja.",
+           "GRANDE: PEDINOS PRECIO Y FINANCIACIÓN | CHICO: Comentá TIPO y te escribimos por mensaje. ✈ Mandáselo a quien está por cambiar el auto.", "")],
+         "Fotos propias de los 8 autos (mismo ángulo de 3/4 de frente, fondo limpio, sin patentes), recortadas · íconos simples de enchufe, surtidor y rayo.",
+         "¿Cuál se enchufa y cuál no? 8 autos del salón en 3 grupos, y al final cuál te conviene. Se enchufan y también usan nafta (híbridos enchufables): Changan Eado Plus, CS55 Plus y Deepal S05. Nunca se enchufan (híbridos): GWM ORA 05, Haval H6 PRO HEV y Haval Jolion HEV. Solo enchufe, cero nafta (eléctricos): GWM ORA 03 y JMEV Easy 3. Autonomías según las marcas (NEDC, LEV2, WLTP, CLTC: de laboratorio) y pruebas de Parabrisas. Guardalo para cuando cambies el auto y mandáselo a quien está por cambiarlo. Si querés precio y cuota, comentá TIPO. Córdoba.",
          "#hibrido #autoelectrico #hibridoenchufable #autos #AutosCordoba", "TIPO",
-         ojo="Usar solo los autos que estén en stock y ajustar las placas. Fotos propias, nunca generadas.",
-         dificultad="Fácil", por_que="Contesta la confusión número uno del comprador ('¿cuál se enchufa?') y se guarda: los carruseles de referencia son los que más se guardan.",
-         honesto="Si no tenés dónde cargarlo, un enchufable no te conviene.", fuentes="EADO-1, DEEPAL-3, H6-1, ORA03-2, JMEV-2, GEN-2")
+         ojo="Si algún auto no está en el salón ese día, se saca de la placa y se corrige el número de la portada y de la descripción. Fotos propias, nunca generadas ni de otra concesionaria.",
+         dificultad="Fácil", por_que="Contesta la confusión número uno del comprador ('¿cuál se enchufa?') y se guarda: los carruseles de referencia son los que más se guardan. La portada promete la respuesta de la placa 8, así se desliza hasta el final.",
+         honesto="Los km de la ficha son de laboratorio: en la calle se hace menos.", fuentes="EADO-1, DEEPAL-3, H6-1, ORA03-2, JMEV-2, GEN-2")
 
 CAR2 = v("CAR2", "Precios de enero: un modelo por placa", "Vender", f"{KM}; {FAM}", "Carrusel de precios con legal",
-         "El precio y una cuota de ejemplo de cada modelo en stock, con el dato que lo hace distinto y el legal en cada placa.",
-         "Carrusel 1080x1350 · 8–10 placas", "Sin personas (fotos propias)",
+         "El precio y una cuota de ejemplo de cada modelo en stock, con el dato que lo hace distinto y el legal completo en cada placa.",
+         "Carrusel 1080x1350 · 9 placas", "Sin personas (fotos propias)",
          "¿CUÁNTO SALE CADA UNO EN ENERO?", "",
-         [("Placa 1", "", "4 autos del salón recortados, fondo papel.", "¿CUÁNTO SALE CADA UNO EN ENERO? · deslizá →", ""),
-          ("Placa 2", "", "JMEV Easy 3, foto propia.", "JMEV EASY 3 · 1 TANQUE = ~8 CARGAS* · CONTADO $[..] · SIN IMP. NAC. $[..] · CUOTA $[..] · CFTEA [..] %", ""),
-          ("Placa 3", "", "Changan Eado Plus.", "CHANGAN EADO PLUS · SE ENCHUFA: HASTA 132 KM SIN NAFTA* · CONTADO $[..] · SIN IMP. NAC. $[..] · CUOTA $[..] · CFTEA [..] %", ""),
-          ("Placa 4", "", "Haval Jolion HEV.", "HAVAL JOLION HEV · HÍBRIDO, ~800 KM POR TANQUE* · CONTADO $[..] · SIN IMP. NAC. $[..] · CUOTA $[..] · CFTEA [..] %", ""),
-          ("Placa 5", "", "Changan CS55 Plus.", "CHANGAN CS55 PLUS · 21,7 KM/L SIN CARGARLA* · CONTADO $[..] · SIN IMP. NAC. $[..] · CUOTA $[..] · CFTEA [..] %", ""),
-          ("Placa 6", "", "GWM ORA 03.", "GWM ORA 03 · ELÉCTRICO, ~285 KM REALES* · CONTADO $[..] · SIN IMP. NAC. $[..] · CUOTA $[..] · CFTEA [..] %", ""),
-          ("Placa 7", "", "Haval H6 PRO HEV.", "HAVAL H6 PRO HEV · NUNCA SE ENCHUFA · 7 AÑOS DE GARANTÍA* · CONTADO $[..] · SIN IMP. NAC. $[..] · CUOTA $[..] · CFTEA [..] %", ""),
-          ("Placa 8", "", "Texto chico.", "*Datos según la marca o pruebas de la prensa (ver descripción). Placa legal completa en cada modelo.", ""),
-          ("Placa final", "", "Logo chico.", "PEDINOS PRECIO Y FINANCIACIÓN · COMENTÁ CUOTA", "")],
-         "Fotos propias de cada modelo · números de Administración del día.",
-         "¿Cuánto sale cada uno en enero? JMEV Easy 3 (un tanque de 40 L de súper = ~8 cargas de su batería en casa, estimado), Changan Eado Plus (hasta 132 km eléctricos, NEDC), Haval Jolion HEV (~800 km por tanque, Autotest), Changan CS55 Plus (21,7 km/l en ciudad sin cargarla, Parabrisas), GWM ORA 03 (~285 km reales, Parabrisas) y Haval H6 PRO HEV (7 años de garantía). Si querés la cuenta de tu modelo, comentá CUOTA. Córdoba. [Legal completo por modelo.]",
-         "#precios #0km #financiacion #enero #AutosCordoba", "CUOTA",
-         ojo="Todos los números los da Administración el 4/1 (listas de enero). Precio en pesos y precio sin impuestos nacionales en cada placa. Si ajusta por UVA o CER: nunca 'cuota fija' ni 'sin interés'. Sacar las placas de los modelos sin stock.",
+         [("Placa 1", "", "Portada: los 6 modelos recortados en dos filas de 3, fondo papel. El título arriba, en el centro.",
+           "GRANDE: ¿CUÁNTO SALE CADA UNO EN ENERO? | CHICO: 6 modelos con precio y una cuota de ejemplo. En la última placa, cómo pedir la tuya.", ""),
+          ("Placa 2", "", "JMEV Easy 3, foto propia recortada. Precio grande en tinta, cuota en bordó.",
+           "GRANDE: JMEV EASY 3 · $[..] DE CONTADO | CHICO: Eléctrico chico. Con lo que sale un tanque de 40 L de súper, lo cargás ~8 veces (estimado)* · O $[anticipo] + [N] cuotas de $[..] | LETRA CHICA: Precio sin impuestos nacionales $[..] · TNA [..] % · CFTEA [..] % · vigente del [..] al [..] en Córdoba · PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN www.valparaisomotors.com.ar/condiciones · *Cuenta nuestra con la súper a $[..] y el kWh de EPEC a $[..].", ""),
+          ("Placa 3", "", "Changan Eado Plus, foto propia recortada.",
+           "GRANDE: CHANGAN EADO PLUS · $[..] DE CONTADO | CHICO: Se enchufa: hasta 132 km sin nafta* · O $[anticipo] + [N] cuotas de $[..] | LETRA CHICA: Precio sin impuestos nacionales $[..] · TNA [..] % · CFTEA [..] % · vigente del [..] al [..] en Córdoba · PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN www.valparaisomotors.com.ar/condiciones · *Según la marca, ciclo NEDC (de laboratorio).", ""),
+          ("Placa 4", "", "Haval Jolion HEV, foto propia recortada.",
+           "GRANDE: HAVAL JOLION HEV · $[..] DE CONTADO | CHICO: Nunca se enchufa: unos 800 km por tanque* · O $[anticipo] + [N] cuotas de $[..] | LETRA CHICA: Precio sin impuestos nacionales $[..] · TNA [..] % · CFTEA [..] % · vigente del [..] al [..] en Córdoba · PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN www.valparaisomotors.com.ar/condiciones · *Cálculo de Autotest, tanque de 55 L.", ""),
+          ("Placa 5", "", "Changan CS55 Plus, foto propia recortada.",
+           "GRANDE: CHANGAN CS55 PLUS · $[..] DE CONTADO | CHICO: SUV que se enchufa: 21,7 km por litro en ciudad sin cargarla* · O $[anticipo] + [N] cuotas de $[..] | LETRA CHICA: Precio sin impuestos nacionales $[..] · TNA [..] % · CFTEA [..] % · vigente del [..] al [..] en Córdoba · PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN www.valparaisomotors.com.ar/condiciones · *Medido por Parabrisas.", ""),
+          ("Placa 6", "", "GWM ORA 03, foto propia recortada.",
+           "GRANDE: GWM ORA 03 · $[..] DE CONTADO | CHICO: Eléctrico: unos 285 km por carga en una prueba real* · O $[anticipo] + [N] cuotas de $[..] | LETRA CHICA: Precio sin impuestos nacionales $[..] · TNA [..] % · CFTEA [..] % · vigente del [..] al [..] en Córdoba · PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN www.valparaisomotors.com.ar/condiciones · *Medido por Parabrisas (la marca declara 310 km WLTP).", ""),
+          ("Placa 7", "", "Haval H6 PRO HEV, foto propia recortada.",
+           "GRANDE: HAVAL H6 PRO HEV · $[..] DE CONTADO | CHICO: SUV híbrida que nunca se enchufa, con 7 años de garantía* · O $[anticipo] + [N] cuotas de $[..] | LETRA CHICA: Precio sin impuestos nacionales $[..] · TNA [..] % · CFTEA [..] % · vigente del [..] al [..] en Córdoba · PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN www.valparaisomotors.com.ar/condiciones · *7 años o 150.000 km, lo que ocurra primero.", ""),
+          ("Placa 8", "", "Fondo bordó #801628, letras blancas.",
+           "GRANDE: LO HONESTO | CHICO: La cuota de ejemplo depende del anticipo y del día. No mires solo la cuota: el costo total (CFTEA) está abajo en cada placa.", ""),
+          ("Placa 9", "", "Fondo papel. Botón bordó con letras blancas; logo negro chico abajo, sin caja.",
+           "GRANDE: PEDINOS PRECIO Y FINANCIACIÓN | CHICO: Comentá PRECIOS y te mandamos la cuenta de tu modelo con tu anticipo.", "")],
+         "Fotos propias de cada modelo, recortadas, mismo ángulo · números de Administración del día.",
+         "¿Cuánto sale cada uno en enero? Precio de contado y una cuota de ejemplo de 6 modelos: JMEV Easy 3 (con lo que sale un tanque de 40 L de súper lo cargás ~8 veces, estimado), Changan Eado Plus (hasta 132 km eléctricos, NEDC), Haval Jolion HEV (~800 km por tanque, Autotest), Changan CS55 Plus (21,7 km/l en ciudad sin cargarla, Parabrisas), GWM ORA 03 (~285 km reales, Parabrisas) y Haval H6 PRO HEV (7 años de garantía). Si querés la cuenta de tu modelo con tu anticipo, comentá PRECIOS. Córdoba. Precio de contado · precio sin impuestos nacionales · cuota de ejemplo · TNA · CFTEA. JMEV Easy 3: $[..] · $[..] · [N] cuotas de $[..] con $[..] de anticipo · [..] % · [..] %. Changan Eado Plus: $[..] · $[..] · [N] cuotas de $[..] con $[..] de anticipo · [..] % · [..] %. Haval Jolion HEV: $[..] · $[..] · [N] cuotas de $[..] con $[..] de anticipo · [..] % · [..] %. Changan CS55 Plus: $[..] · $[..] · [N] cuotas de $[..] con $[..] de anticipo · [..] % · [..] %. GWM ORA 03: $[..] · $[..] · [N] cuotas de $[..] con $[..] de anticipo · [..] % · [..] %. Haval H6 PRO HEV: $[..] · $[..] · [N] cuotas de $[..] con $[..] de anticipo · [..] % · [..] %. Vigente del [..] al [..] en Córdoba. PARA MÁS INFORMACIÓN O LIMITACIONES APLICABLES CONSULTE EN www.valparaisomotors.com.ar/condiciones",
+         "#precios #0km #financiacion #enero #AutosCordoba", "PRECIOS",
+         ojo="Todos los números los da Administración con las listas de enero (tarea del 30/12) y se confirman el 7/1, el día que se arma. Si ajusta por UVA o CER: nunca 'cuota fija' ni 'sin interés'. Si un modelo no tiene stock, se saca su placa y se corrige el '6 modelos' de la portada y de la descripción.",
          dificultad="Fácil", por_que="En el pico de enero, el que ya decidió busca precio: el carrusel se guarda, se comparte y alimenta el anuncio de retargeting.",
-         honesto="Las cuotas de ejemplo dependen del anticipo y del día: el CFT de cada una está en la placa.", fuentes="C15V, EADO-1, JOLION-3, CS55-1, ORA03-2, H6-7")
+         honesto="La cuota de ejemplo depende del anticipo y del día: el costo total de cada una está en la placa.", fuentes="C15V, EADO-1, JOLION-3, CS55-1, ORA03-2, H6-7")
 
 RESPUESTA_1 = v("D19a", "Respuesta a @: '¿y cuánto dura la batería?'", "Educar", f"{ELEC}; {KM}", "Respuesta a un comentario real",
                 "El vendedor contesta en video, con el comentario arriba, la duda que más aparece en los videos de autos que se enchufan: cuánto dura la batería. La respuesta está en la garantía.",
@@ -106,7 +125,7 @@ EXTRA = {g["id"]: g for g in (CAR1, CAR2, RESPUESTA_1, RESPUESTA_2)}
 
 # ---------------------------------------------------------------- lo que sale cada día
 # (fecha, hora, formato, id del guion, {ajuste, gancho_b, historia, plan_b})
-PRECIO_PRIMERO = "Formato 'te lo cuento': el precio del día en la primera frase. Probarlo como reel de prueba (Instagram lo muestra a no seguidores) contra el gancho A y quedarse con el de menos salto a los 3 s."
+PRECIO_PRIMERO = "Probarlo como reel de prueba (Instagram lo muestra solo a no seguidores) contra el gancho A, y quedarse con el de menos salto a los 3 s para la próxima pieza parecida."
 PUBLICA = [
     (d(2026, 11, 30), "12:30", CARRUSEL, "CAR1", dict(historia="Encuesta: '¿Tu próximo auto: se enchufa o no?' (Sí / No / No sé). A los que digan 'No sé', mandarles el carrusel por mensaje.")),
     (d(2026, 12, 1), "19:30", REEL, "D26", dict(historia="Quiz: '¿Qué tenés que pedir por escrito antes de la seña? Fecha de entrega / Precio final / Las dos' (la correcta: las dos).")),
@@ -139,7 +158,7 @@ PUBLICA = [
                                                 historia="Quiz: '¿Cuánto sale ir a Jesús María y volver a nafta? $8.000 / $19.400 / $30.000'.")),
     (d(2027, 1, 7), "19:30", REEL, "V14", dict(gancho_b="[PRECIO EN PESOS]: UNA SUV FAMILIAR QUE SE ENCHUFA. ¿CUÁL ES? TE LO CUENTO",
                                                 historia="Caja de preguntas: '¿Qué querés saber de esta SUV?' → las respuestas van a 'Respuesta a @'.")),
-    (d(2027, 1, 8), "12:30", CARRUSEL, "CAR2", dict(historia="Sticker de enlace 'Tu cuota por WhatsApp' (código CUOTA).")),
+    (d(2027, 1, 8), "12:30", CARRUSEL, "CAR2", dict(historia="Sticker de enlace 'Tu cuota por WhatsApp' (el link de WhatsApp con el código PRECIOS).")),
     (d(2027, 1, 16), "19:30", REEL, "E02", dict(ajuste="Usar el precio del ticket real del café del video y rehacer las tres cuentas con ese número.", historia="Quiz: '¿Cuántos km hace un eléctrico con lo que sale un café? 23 / 36 / 65' (la correcta: 65).")),
     (d(2027, 1, 11), "19:30", REEL, "D19a", dict(historia="Caja de preguntas: 'Preguntame lo que quieras del auto que se enchufa'.")),
     (d(2027, 1, 13), "19:30", REEL, "D02", dict(historia="Encuesta: '¿Enchufe o nafta?' y después, en otra historia, el veredicto del video.")),
@@ -235,6 +254,7 @@ tarea(d(2026, 11, 30), "Contenido", "Línea de base: seguidores, alcance de los 
 tarea(d(2026, 11, 28), "Contenido", "Exportar y clasificar los 142 comentarios del video EV/PHEV/HEV de TikTok y los de Instagram: precio, técnica, opinión, de Córdoba o no. La pregunta más repetida es el 'Respuesta a @' del 11/1.")
 tarea(d(2026, 11, 28), "Contenido", "Perfil de Instagram: bio con 'Concesionario oficial en Córdoba', link de WhatsApp con el código BIO, historias destacadas (Modelos, Cómo comprar, Taller, Ubicación).")
 tarea(d(2026, 11, 28), "Administración", "Planilla de consultas: fecha, nombre, palabra clave, modelo, A/B/C (A = quiere comprar en 30 días), vendedor, turno, venta.")
+tarea(d(2026, 12, 1), "Administración + Contenido", "Publicar la página valparaisomotors.com.ar/condiciones (la nombra el legal de cada pieza con precio): razón social, CUIT y domicilio; y por cada oferta, vigencia (desde, hasta, en Córdoba), stock si es limitado, TNA, CFTEA y condiciones. Tiene que estar antes del 3/12, el primer video con precio. Cada oferta nueva se carga ahí antes de publicarla.")
 tarea(d(2026, 11, 30), "Administración", "Pedir al abogado la revisión de la placa legal (precio en pesos, precio sin impuestos nacionales, TNA, CFTEA, vigencia) y de la autorización de imagen para clientes e invitados.")
 # Inauguración (Día D = sáb 19/12)
 tarea(d(2026, 12, 1), "Dueño", "Inauguración: elegir un beneficio directo para quien compre en enero (service bonificado o un accesorio, con vigencia y stock). Recomendado en vez de un sorteo.")

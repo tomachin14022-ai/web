@@ -105,6 +105,14 @@ def pieza_del_dia(gid, extra):
         if not g.get("mensaje") or "vengo del video" in g.get("mensaje", "") or viejo in g.get("mensaje", ""):
             base = g.get("mensaje") or MSG.format(k=nuevo)
             g["mensaje"] = re.sub(rf"\b{re.escape(viejo)}\b", nuevo, base) if viejo else MSG.format(k=nuevo)
+    # la palabra clave también en la descripción (mucha gente lee la descripción y no el comentario fijado)
+    k = g.get("codigo")
+    if k and not re.search(rf"\b{re.escape(k)}\b", g["descripcion"]):
+        frase = f"Si querés precio y cuota, comentá {k}."
+        d = g["descripcion"].rstrip()
+        g["descripcion"] = (d[:d.rindex(" Córdoba.")] + " " + frase + d[d.rindex(" Córdoba."):]) if " Córdoba." in d else d + " " + frase
+    if gid.startswith("CAR") and g.get("mensaje"):
+        g["mensaje"] = g["mensaje"].replace("vengo del video", "vengo de la publicación")
     return g
 
 
@@ -166,8 +174,13 @@ def render_guion(g, extra, corto=False):
         out.append(f"GANCHO B (para probar en un reel de prueba): {gb}")
     if extra.get("ajuste"):
         out.append(f"AJUSTE DE HOY: {extra['ajuste']}")
-    out.append("ESCENAS (DICE = lo que se dice · VE = lo que se ve · PANTALLA = texto en pantalla · SONIDO)")
+    car = g["id"].startswith("CAR")
+    out.append("PLACAS (VE = qué se ve · el texto va en tres tamaños: GRANDE, CHICO y LETRA CHICA)" if car else
+               "ESCENAS (DICE = lo que se dice · VE = lo que se ve · PANTALLA = texto en pantalla · SONIDO)")
     for t, dice, ve, texto, sonido in g["escenas"]:
+        if car:
+            out.append(f"▸ {t} · VE: {ve}\n   " + "\n   ".join(p.strip() for p in texto.split("|")))
+            continue
         partes = [f"▸ {t}"]
         if dice:
             partes.append(f"DICE: {dice}")
@@ -179,7 +192,7 @@ def render_guion(g, extra, corto=False):
             partes.append(f"SONIDO: {sonido}")
         out.append(" · ".join(partes))
     if g.get("honesto"):
-        out.append(f"LO HONESTO (se dice entero): {g['honesto']}")
+        out.append(f"LO HONESTO ({'va escrito en una placa' if car else 'se dice entero'}): {g['honesto']}")
     if g.get("por_que") and not corto:
         out.append(f"POR QUÉ FUNCIONA: {g['por_que']}")
     return "\n".join(out)
@@ -202,8 +215,12 @@ def para_pegar(g):
 def antes_de_publicar(g, extra):
     out = []
     if g.get("codigo"):
-        out.append(f"· La palabra {g['codigo']} cargada en el mensaje automático y probada desde una cuenta que no sigue.")
-    out.append("· El dueño aprobó la hoja de cuadros (gancho, mitad y final).")
+        out.append(f"· La palabra {g['codigo']} cargada en el mensaje automático y probada desde una cuenta que no sigue. "
+                   f"Si el mensaje automático todavía no anda, alguien contesta a mano, en menos de 1 h, cada comentario con {g['codigo']} (respuesta al comentario + mensaje privado con el link de WhatsApp).")
+    if g["id"].startswith("CAR"):
+        out.append("· El dueño vio las placas en el celular y las aprobó (todo legible sin hacer zoom).")
+    else:
+        out.append("· El dueño aprobó la hoja de cuadros (gancho, mitad y final).")
     if g.get("ojo"):
         out.append(f"· Ojo: {g['ojo']}")
     if extra.get("gancho_b"):
@@ -222,8 +239,12 @@ def antes_de_publicar(g, extra):
             if ojo:
                 linea += f". Ojo: {ojo}"
             out.append(linea)
-    if any(e[3] == LEGAL for e in g["escenas"]) or "[Legal completo" in g.get("descripcion", ""):
-        out.append(f"· {LEGAL}")
+    if any(e[3] == LEGAL for e in g["escenas"]) or "[Legal completo" in g.get("descripcion", "") or "CONSULTE EN" in " ".join(e[3] for e in g["escenas"]):
+        out.append("· La oferta de esta pieza ya está cargada en valparaisomotors.com.ar/condiciones y el link abre desde el celular.")
+        if g["id"].startswith("CAR"):
+            out.append("· Legal: va abajo en cada placa con precio, en letra chica pero legible (no menos de 28 px), con los números que da Administración el día que se arma. En la descripción, el mismo legal por modelo.")
+        else:
+            out.append(f"· {LEGAL}")
     return "\n".join(out)
 
 
@@ -403,8 +424,10 @@ for f in dias():
         g = GUION[gid]
         cuando = f" · sale el {DIAS[pub.weekday()].lower()} {pub.strftime('%d/%m')}"
         if gid.startswith("CAR"):
-            como = ("revisar las placas en el celular (1080x1350, texto legible, nada importante en el borde de abajo, 'deslizá →' chico abajo a la derecha en todas menos la última, "
-                    "logo sin caja en la última) y mandárselas al dueño; se publica con su OK.")
+            como = ("armar en Canva a 1080x1350: fondo papel, GRANDE en Inter Black (90–110 px, tinta #151415, la palabra clave de cada placa en bordó #801628), "
+                    "interlineado del GRANDE 1,05 o más (si no, las tildes de '¿CUÁL' tocan la línea de arriba); CHICO en Inter SemiBold (40–48 px), LETRA CHICA de 28 px o más; "
+                    "márgenes de 60 px (la grilla del perfil recorta unos 35 px de cada costado de la portada); con esos tamaños, el texto de todas las placas entra con lugar para la foto; "
+                    "'deslizá →' chico abajo a la derecha en todas menos la última; logo sin caja solo en la última. Revisar en el celular y mandárselas al dueño; se publica con su OK.")
         else:
             animado = "elevenlabs" in g["aparece"].lower()  # 'animado con su voz' es la voz real del vendedor
             voz = "voz de ElevenLabs ×1,15 sin cambiar el tono" if animado else "cortar silencios y respiraciones (sin acelerar la voz real)"
@@ -569,13 +592,20 @@ def armar_md():
             for gg in [g] + ([GUION[extra["plan_b"]]] if extra.get("plan_b") else []):
                 if gg is not g:
                     w(f"**Plan B: [{gg['id']}] {gg['pieza']}** · {gg['formato']} · Aparece: {gg['aparece']}  \n**Gancho (cuadro 0):** {ganchos(gg, {})[0]}\n")
-                w("| Momento | Qué se dice | Qué se ve | Texto en pantalla | Sonido |")
-                w("|---|---|---|---|---|")
-                for t, dice, ve, texto, sonido in gg["escenas"]:
-                    w(f"| {md_celda(t)} | {md_celda(dice)} | {md_celda(ve)} | {md_celda(limpio_legal(texto))} | {md_celda(sonido)} |")
+                if gg["id"].startswith("CAR"):
+                    w("| Placa | Qué se ve | Título grande | Texto | Letra chica |")
+                    w("|---|---|---|---|---|")
+                    for t, dice, ve, texto, sonido in gg["escenas"]:
+                        partes = {k.strip(): v.strip() for k, _, v in (p.partition(":") for p in texto.split("|"))}
+                        w(f"| {md_celda(t)} | {md_celda(ve)} | {md_celda(partes.get('GRANDE', ''))} | {md_celda(partes.get('CHICO', ''))} | {md_celda(partes.get('LETRA CHICA', ''))} |")
+                else:
+                    w("| Momento | Qué se dice | Qué se ve | Texto en pantalla | Sonido |")
+                    w("|---|---|---|---|---|")
+                    for t, dice, ve, texto, sonido in gg["escenas"]:
+                        w(f"| {md_celda(t)} | {md_celda(dice)} | {md_celda(ve)} | {md_celda(limpio_legal(texto))} | {md_celda(sonido)} |")
                 w("")
                 if gg.get("honesto"):
-                    w(f"**Lo honesto (se dice entero):** {gg['honesto']}\n")
+                    w(f"**Lo honesto ({'va escrito en una placa' if gg['id'].startswith('CAR') else 'se dice entero'}):** {gg['honesto']}\n")
                 if gg.get("por_que"):
                     w(f"**Por qué funciona:** {gg['por_que']}\n")
             w("**Para pegar al publicar:**\n")
