@@ -6,7 +6,7 @@
 > - **En claude.ai:** creá un Proyecto "Valparaiso Motors", subí este archivo en "Conocimiento del proyecto" y pegá la sección 0 en "Instrucciones del proyecto". Subí también el logo (PNG negro y PNG blanco) y los dos PDF de guiones.
 > - **En Claude Code:** guardá este archivo como `CLAUDE.md` en la carpeta o repositorio del proyecto. Claude lo lee solo al arrancar cada sesión.
 >
-> Última actualización: 20/11/2026 (los datos del ORA 03 de la sección 3 ahora salen de la ficha técnica oficial, y la sección 6 suma el carrusel «Tu auto se carga como tu celular» del ORA 03, con sus lecciones y su versión animada: 8 videos cortos, interior negro; después, la portada con el auto delante del reloj, y al final la portada-gancho «¿Y si nunca más cargás nafta?» con el auto blanco y los 4 colores que pidió el dueño; el 22/11, la portada con terminación premium, y el 23/11, la portada con el mismo estilo de pantalla de celular que las otras placas y, después, con mucho menos texto). Antes, 19/11/2026 (se sumaron cuatro reels a la sección 6: el de leads «¿Híbrido, eléctrico o enchufable?», con su lección sobre el cierre; el del asesor «3 preguntas antes de firmar», con un personaje serio que el dueño pidió; su versión 2, en la que el asesor explica el Eado Plus con rayos X; y «Ramiro y sus tres miedos», con el personaje en el estilo de la skill y un guion con historia, que el dueño pidió después. La sección 11 dice qué personajes van. Antes, 18/11/2026: se sumaron la sección 10, "De un viral a un sistema", con la plantilla «Elegí un lado»; los datos verificados de la CS55 Plus PHEV; las reglas para guiones de vendedor; y la sección 11, la skill cartoon-3d-short, que se usa como caja de herramientas: el dueño descartó el dibujo animado por informal). Antes, 02/11/2026: las reglas de noviembre (algo cada 0,3 s, fórmula de retención, motion design, subtítulos palabra por palabra y sonido real).
+> Última actualización: 20/11/2026 (los datos del ORA 03 de la sección 3 ahora salen de la ficha técnica oficial, y la sección 6 suma el carrusel «Tu auto se carga como tu celular» del ORA 03, con sus lecciones y su versión animada: 8 videos cortos, interior negro; después, la portada con el auto delante del reloj, y al final la portada-gancho «¿Y si nunca más cargás nafta?» con el auto blanco y los 4 colores que pidió el dueño; el 22/11, la portada con terminación premium, y el 23/11, la portada con el mismo estilo de pantalla de celular que las otras placas y, después, con mucho menos texto). El 30/11, el calendario de contenidos (sección 6) y su primer carrusel, «¿Cuál se enchufa y cuál no?». Antes, 19/11/2026 (se sumaron cuatro reels a la sección 6: el de leads «¿Híbrido, eléctrico o enchufable?», con su lección sobre el cierre; el del asesor «3 preguntas antes de firmar», con un personaje serio que el dueño pidió; su versión 2, en la que el asesor explica el Eado Plus con rayos X; y «Ramiro y sus tres miedos», con el personaje en el estilo de la skill y un guion con historia, que el dueño pidió después. La sección 11 dice qué personajes van. Antes, 18/11/2026: se sumaron la sección 10, "De un viral a un sistema", con la plantilla «Elegí un lado»; los datos verificados de la CS55 Plus PHEV; las reglas para guiones de vendedor; y la sección 11, la skill cartoon-3d-short, que se usa como caja de herramientas: el dueño descartó el dibujo animado por informal). Antes, 02/11/2026: las reglas de noviembre (algo cada 0,3 s, fórmula de retención, motion design, subtítulos palabra por palabra y sonido real).
 
 ### En este repositorio
 - **Logo** (PNG con fondo transparente, solo letras, sin caja), en `valparaiso-motors/logo/`:
@@ -573,6 +573,28 @@ Sale de un problema concreto: el gancho funciona, pero después la gente se va (
   - Se sacaron «Buenos días · Lunes», la bajada, la etiqueta «Mi auto», «310 km» (ya está en la placa 2, con su letra chica), la isla con el aviso y la letra chica larga.
   - Movimiento: un brillo recorre la batería, el rayo late, las luces del auto titilan dos veces y la flecha de «Deslizá» empuja. El último cuadro es igual al primero.
   - **Lección:** en la portada, tres cosas como máximo: la pregunta, el auto y un símbolo que adelanta la respuesta. Un dato que se saca de la portada se lleva su letra chica y queda en la placa que lo explica.
+
+### Calendario de contenidos (27/11/2026 al 28/02/2027)
+- El dueño lo pasó en Excel («Calendario_Valparaiso_Motors.xlsx») y en PDF para leer. Cada fila es un día: qué se publica, el guion completo, lo que se pega al publicar, lo que se confirma antes, qué se graba y qué se edita.
+- La inauguración del local nuevo está puesta el sábado 19/12 (noche VIP el viernes 18). Si cambia, se corren juntas las filas marcadas «Inauguración».
+- Una palabra clave por publicación (TIPO, PAPELES, LUZ, EADO…): la lista está en la fila del 28/11.
+- Cuando el dueño pide «un carrusel del calendario», es la pieza que el calendario tiene programada (el guion ya está aprobado): se respeta el texto y se arma.
+
+### Carrusel [CAR1] «¿Cuál se enchufa y cuál no?» (30/11/2026, del calendario)
+- 10 placas de 1080x1350, fondo papel, Inter Black (grande, 90–110 px) e Inter SemiBold (44 px), letra chica de 28 px, «Deslizá» en todas menos la última y el logo solo en la última. Palabra clave TIPO.
+- Los 8 autos del salón en 3 grupos: se enchufan y también usan nafta (Eado Plus, CS55 Plus, Deepal S05), nunca se enchufan (H6 PRO HEV, ORA 05, Jolion HEV) y solo enchufe (ORA 03, JMEV Easy 3). La placa 8 dice cuál conviene según la cochera y el uso.
+- **Fotos:** el calendario pedía fotos propias de 3/4 de frente. Solo había del Eado (Drive, carpeta «Salón»); los otros 7 van con fotos oficiales:
+  - GWM Argentina: `h6prohev-version2.png`, `jolionhev-<color>.webp` (4096 px), `ora-5-img8.jpg` y `ora3-blanco.png`;
+  - Changan: la CS55 de `Copia de Q05_001.jpg` (Drive);
+  - Deepal: la imagen de la ficha técnica de deepal.com.ar/s05/DEEPAL-FT.pdf;
+  - JMEV: la foto de lanzamiento (Autocosmos).
+  - Si el salón saca fotos propias de los 7, se cambian.
+- **Lecciones:**
+  - Las fotos oficiales de 3/4 miran para lados distintos. No se espejan (las letras de los carteles quedarían al revés): los que miran a la derecha van a la izquierda y los que miran a la izquierda, a la derecha, enfrentados. En una fila, el de afuera va adelante y tapa la cola del de adentro.
+  - Una sombra ovalada pareja hace flotar a los autos de 3/4, porque la rueda de atrás está más arriba en la foto. Cada auto lleva su propia sombra, sacada del borde de abajo de su silueta (ruedas y zócalos), desenfocada.
+  - Los carteles con el nombre del modelo en la patente («A05», «HAVAL H6 PRO HEV», «DEEPAL S05») se borran: se marcan los píxeles que se apartan del tono del cartel y se rellenan por difusión desde los vecinos, sin ruido.
+  - Ocho autos en la portada: tres filas (3, 3 y 2, una por grupo, sin decir cuál es cuál) llenan mejor el espacio que dos filas de 4, donde los autos quedan chicos.
+  - Las fotos oficiales de estudio de GWM traen la sombra del piso pegada. Se vuelven a recortar con BiRefNet sobre fondo blanco para que todos los autos lleven la misma sombra.
 
 ---
 
