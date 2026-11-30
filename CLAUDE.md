@@ -452,7 +452,7 @@ Sale de un problema concreto: el gancho funciona, pero después la gente se va (
      - El nombre del auto al final de cada parte va como etiqueta debajo del auto, para que no choque con el título de la parte siguiente.
      - `voz.py` sincroniza solo la voz de ElevenLabs. La línea del vendedor se coloca 0,45 s después de la última palabra y se ajusta cuando llega su clip.
      - Sonidos reales de arranque en Mixkit: 1566 «Car engine start» (pico a 0,37 s) y 1541 «Short car ignition» (pico a 0,82 s).
-     - El control de calidad marcó congelados de 0,4–0,5 s en la escena del auto parado, aunque el control de 0,3 s daba bien: las balizas y las palabras del subtítulo cambian muy poco de la imagen. Se arregló con un acercamiento lento de toda la escena (6 %: fondo, auto y cartel juntos), no solo del auto, porque si crece solo el auto parece que se mueve.
+     - El control de calidad marcó congelados de 0,4–0,5 s en la escena del auto parado, aunque el control de 0,3 s daba bien: las balizas y las palabras del subtítulo cambian muy poco de la imagen. Se arregló con un acercamiento lento y parejo de toda la escena (6 %: fondo, auto y cartel juntos), no solo del auto, porque si crece solo el auto parece que se mueve. Además, el aviso «0 %» late en rojo en «eléctrico» y en «quedar». Con un acercamiento que frena al final, el congelado se pasaba al final de la escena.
      - Con ese acercamiento, la cola del ORA 03 se metía debajo de los botones de Instagram. En esa escena el auto va de 740 px, centrado en x 530, así la baliza de atrás queda antes de x 900.
 
 ### Grabados con vendedores (PDFs de guiones, estructura de la curva de atención)
