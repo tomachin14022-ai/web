@@ -6,7 +6,7 @@
 > - **En claude.ai:** creá un Proyecto "Valparaiso Motors", subí este archivo en "Conocimiento del proyecto" y pegá la sección 0 en "Instrucciones del proyecto". Subí también el logo (PNG negro y PNG blanco) y los dos PDF de guiones.
 > - **En Claude Code:** guardá este archivo como `CLAUDE.md` en la carpeta o repositorio del proyecto. Claude lo lee solo al arrancar cada sesión.
 >
-> Última actualización: 20/11/2026 (los datos del ORA 03 de la sección 3 ahora salen de la ficha técnica oficial, y la sección 6 suma el carrusel «Tu auto se carga como tu celular» del ORA 03, con sus lecciones y su versión animada: 8 videos cortos, interior negro; después, la portada con el auto delante del reloj, y al final la portada-gancho «¿Y si nunca más cargás nafta?» con el auto blanco y los 4 colores que pidió el dueño; el 22/11, la portada con terminación premium, y el 23/11, la portada con el mismo estilo de pantalla de celular que las otras placas y, después, con mucho menos texto). El 30/11, el calendario de contenidos (sección 6) y su primer carrusel, «¿Cuál se enchufa y cuál no?». Antes, 19/11/2026 (se sumaron cuatro reels a la sección 6: el de leads «¿Híbrido, eléctrico o enchufable?», con su lección sobre el cierre; el del asesor «3 preguntas antes de firmar», con un personaje serio que el dueño pidió; su versión 2, en la que el asesor explica el Eado Plus con rayos X; y «Ramiro y sus tres miedos», con el personaje en el estilo de la skill y un guion con historia, que el dueño pidió después. La sección 11 dice qué personajes van. Antes, 18/11/2026: se sumaron la sección 10, "De un viral a un sistema", con la plantilla «Elegí un lado»; los datos verificados de la CS55 Plus PHEV; las reglas para guiones de vendedor; y la sección 11, la skill cartoon-3d-short, que se usa como caja de herramientas: el dueño descartó el dibujo animado por informal). Antes, 02/11/2026: las reglas de noviembre (algo cada 0,3 s, fórmula de retención, motion design, subtítulos palabra por palabra y sonido real).
+> Última actualización: 20/11/2026 (los datos del ORA 03 de la sección 3 ahora salen de la ficha técnica oficial, y la sección 6 suma el carrusel «Tu auto se carga como tu celular» del ORA 03, con sus lecciones y su versión animada: 8 videos cortos, interior negro; después, la portada con el auto delante del reloj, y al final la portada-gancho «¿Y si nunca más cargás nafta?» con el auto blanco y los 4 colores que pidió el dueño; el 22/11, la portada con terminación premium, y el 23/11, la portada con el mismo estilo de pantalla de celular que las otras placas y, después, con mucho menos texto). El 30/11, el calendario de contenidos (sección 6), su primer carrusel, «¿Cuál se enchufa y cuál no?», y el faceless D29 «¿Qué pasa si se te acaba la batería en la ruta?». Antes, 19/11/2026 (se sumaron cuatro reels a la sección 6: el de leads «¿Híbrido, eléctrico o enchufable?», con su lección sobre el cierre; el del asesor «3 preguntas antes de firmar», con un personaje serio que el dueño pidió; su versión 2, en la que el asesor explica el Eado Plus con rayos X; y «Ramiro y sus tres miedos», con el personaje en el estilo de la skill y un guion con historia, que el dueño pidió después. La sección 11 dice qué personajes van. Antes, 18/11/2026: se sumaron la sección 10, "De un viral a un sistema", con la plantilla «Elegí un lado»; los datos verificados de la CS55 Plus PHEV; las reglas para guiones de vendedor; y la sección 11, la skill cartoon-3d-short, que se usa como caja de herramientas: el dueño descartó el dibujo animado por informal). Antes, 02/11/2026: las reglas de noviembre (algo cada 0,3 s, fórmula de retención, motion design, subtítulos palabra por palabra y sonido real).
 
 ### En este repositorio
 - **Logo** (PNG con fondo transparente, solo letras, sin caja), en `valparaiso-motors/logo/`:
@@ -428,6 +428,30 @@ Sale de un problema concreto: el gancho funciona, pero después la gente se va (
      - Los faros a la noche van chicos (0,5 m); más grandes parecen pelotas.
      - Un objeto grande en pantalla (el celular) no puede tapar la cara: el personaje va en el tercio izquierdo.
      - Para la regla de 0,3 s con un personaje: caras y gestos atados a palabras, números que bajan de a uno (batería, mate) y avisos que titilan.
+10. **[D29] «¿Qué pasa si se te acaba la batería en la ruta?»** (faceless del calendario, sale el 02/01/2027; armado el 30/11/2026). Es el explicador animado de la serie del video EV/PHEV/HEV, con la voz de ElevenLabs y 1,5 s del vendedor real al final. Palabra clave: BATERIA.
+   - **Estructura:**
+     - gancho con los 3 autos en rayos X en 3 carriles, cada uno con su batería que baja;
+     - promesa: «al final, el único que no se queda nunca»;
+     - 1 · enchufable (Eado Plus): la batería llega al mínimo, arranca el motor a nafta y sigue;
+     - 2 · eléctrico (ORA 03): sin nafta, la batería llega a 0 % y necesita el cargador de pared;
+     - mapa plano con los Puntos E de EPEC y el viaje Córdoba → Cosquín → La Falda;
+     - 3 · híbrido (H6 PRO HEV): carga al frenar y con el motor, «nunca se acaba»;
+     - lo honesto: el ORA 03 parado con balizas frente a un cartel de ruta;
+     - el vendedor, el botón y los 3 autos que vuelven a los carriles (loop).
+   - **Técnica:**
+     - es el motor del reel de leads (`leads-km`), copiado en `scratchpad/d29`;
+     - las anclas de cada escena están en `tools/anclas.py`;
+     - el Eado sale de `asesor2/assets`;
+     - el mapa sale de `tools/recursos.py`: relieve del mapa vivo, rutas OSRM y pueblos en sus coordenadas.
+   - **Datos:** Puntos E de EPEC según Córdoba Interior Informa (08/09/2026): Córdoba (11), La Calera, Villa Allende, Río Ceballos, Carlos Paz, Cosquín, La Falda y Alta Gracia, entre otros; «de acceso gratuito por el momento». Jesús María, Villa General Belgrano y Mina Clavero no figuran.
+   - **Lecciones:**
+     - Con la voz a ×1,15, el guion del calendario dura unos 34 s, no ~60. Se deja así.
+     - En una transición, dos autos no se cruzan: el que se va sale antes de que entre el otro, sobre todo si salen y entran por el mismo lado.
+     - En Anton, las comillas «» se ven como «<<»: en los subtítulos van sin comillas.
+     - El mapa tiene que terminar arriba de ~1290 px, porque más abajo empieza la franja de los subtítulos.
+     - El nombre del auto al final de cada parte va como etiqueta debajo del auto, para que no choque con el título de la parte siguiente.
+     - `voz.py` sincroniza solo la voz de ElevenLabs. La línea del vendedor se coloca 0,45 s después de la última palabra y se ajusta cuando llega su clip.
+     - Sonidos reales de arranque en Mixkit: 1566 «Car engine start» (pico a 0,37 s) y 1541 «Short car ignition» (pico a 0,82 s).
 
 ### Grabados con vendedores (PDFs de guiones, estructura de la curva de atención)
 - **MOF: 20 ideas**, cada una con 3 variantes de gancho, guion por tiempos, texto en pantalla, toma y CTA:
@@ -578,7 +602,7 @@ Sale de un problema concreto: el gancho funciona, pero después la gente se va (
 - El dueño lo pasó en Excel («Calendario_Valparaiso_Motors.xlsx») y en PDF para leer. Cada fila es un día: qué se publica, el guion completo, lo que se pega al publicar, lo que se confirma antes, qué se graba y qué se edita.
 - La inauguración del local nuevo está puesta el sábado 19/12 (noche VIP el viernes 18). Si cambia, se corren juntas las filas marcadas «Inauguración».
 - Una palabra clave por publicación (TIPO, PAPELES, LUZ, EADO…): la lista está en la fila del 28/11.
-- Cuando el dueño pide «un carrusel del calendario», es la pieza que el calendario tiene programada (el guion ya está aprobado): se respeta el texto y se arma.
+- Cuando el dueño pide «un carrusel del calendario» o «un video faceless del calendario», es la pieza que el calendario tiene programada con ese formato (el guion ya está aprobado): se respeta el texto y se arma. El faceless es el D29 («Aparece: Sin personas»); D06 y E27 tienen una versión animada opcional con la voz del vendedor.
 
 ### Carrusel [CAR1] «¿Cuál se enchufa y cuál no?» (30/11/2026, del calendario)
 - 10 placas de 1080x1350, fondo papel, Inter Black (grande, 90–110 px) e Inter SemiBold (44 px), letra chica de 28 px, «Deslizá» en todas menos la última y el logo solo en la última. Palabra clave TIPO.
