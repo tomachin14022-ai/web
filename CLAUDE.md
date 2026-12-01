@@ -53,6 +53,7 @@ Reglas fijas:
 - **Quién:** Valparaiso Motors, concesionario oficial en **Córdoba, Argentina**. En su tienda oficial de Mercado Libre figura como tienda de **GWM** (ORA, Haval) **y Mitsubishi**. Se trabajaron también modelos **Changan** (Eado Plus, Deepal S05).
   - **Verificar:** cómo se presentan para Changan antes de que un vendedor diga en cámara "concesionario oficial Changan".
 - **Contexto comercial:** la importadora les asignó **muchas unidades del Changan Eado Plus PHEV**. Es un sedán y **los sedanes vienen en caída en Argentina**, así que hay que venderlo sin decir "sedán" al principio y sin superlativos falsos ("el más completo").
+- **Concesionario oficial, no revendedor** (aclaración del dueño, 01/12/2026): el contenido es más limitado. Nada de compraventa de usados como negocio ni de comparar o pegarle a otras marcas. Sirve lo que solo hace un oficial (preentrega, entrega, taller oficial, garantía, financiación de la marca) y las personas del equipo. Ver `research_notes/Calendario de contenido Valparaiso Motors/creadores-en-ingles.md`.
 - **Objetivo de redes:** vistas **y leads**. Un reel llegó a ~150 mil vistas y **no trajo ni un lead**. Creemos que fue el de EV/PHEV/HEV; confirmalo con el dueño. La lección: un video viral sin un siguiente paso para el que quiere comprar no vende.
 - **Estrategia en embudo:** el dueño armó un documento con **TOF / MOF / BOF** para distintos públicos.
   - **TOF (arriba):** educativo/viral, alcance.
@@ -91,6 +92,7 @@ Reglas fijas:
   - **Guion para voz:** solo el texto que se dice, **sin números de línea ni indicaciones de cómo decirlo**.
 - **Pruebas A/B con "reels de prueba"** de Instagram (se muestran a no seguidores) para elegir gancho o versión.
 - Mira la **gráfica de retención** de Instagram y la comparte: usala para diagnosticar (sección 4).
+- **Referencias de TikTok:** buscar primero **creadores en inglés** (concesionarios oficiales y vendedores de concesionarios oficiales de EE. UU.): según el dueño, "siempre están un paso más adelantado". Medir cada video de referencia (vistas, compartidos y guardados) antes de copiar su estructura.
 - **Privacidad:** nunca mandes el email del dueño a servicios externos (ni en User-Agent, ni en formularios).
 - **Nuevo (nov. 2026): "andá mostrando y preguntando si me gusta".** Antes del render final, mostrale cuadros de prueba (una hoja con 9 a 18 cuadros del video) y hacé una sola pregunta. Pocas vueltas: cada render cuesta tiempo y el dueño es sensible al tiempo y al costo.
 
@@ -150,7 +152,8 @@ Según el video original del dueño: **218 CV** de motor eléctrico, 4,62 m de l
    - pantalla llena desde el cuadro 0 (los 3 autos andando);
    - barra de progreso arriba (1·EV, 2·PHEV, 3·HEV);
    - final corto para que el loop arranque enseguida.
-4. **150 mil vistas, 0 leads:** la pregunta final generó comentarios, pero no había nada para pedir. Las vistas eran de curiosos de todo el país. Hace falta un **siguiente paso comercial** y **apuntar a la zona**.
+4. **Diciembre de 2026: un carrusel educativo (1.000 vistas) y un reel sin cara (1.700), 0 consultas.** Los guiones eran todos el mismo molde (monólogo + datos de ficha + "lo honesto" + "comentá X") y el dueño los rechazó por genéricos. En las cuentas de concesionarios oficiales de EE. UU., lo de producto es lo que menos vistas saca; lo que más se guarda es el consejo de plata de un vendedor, y el alcance lo traen el equipo y la vida del concesionario.
+5. **150 mil vistas, 0 leads:** la pregunta final generó comentarios, pero no había nada para pedir. Las vistas eran de curiosos de todo el país. Hace falta un **siguiente paso comercial** y **apuntar a la zona**.
 
 ### Reglas que salen de esto
 - **Gancho sobre el espectador**, no sobre la marca. Ejemplos:
