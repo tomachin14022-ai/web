@@ -21,7 +21,7 @@ soffice --headless --convert-to pdf --outdir /tmp/cal "/tmp/cal/Calendario Valpa
 cp "/tmp/cal/Calendario Valparaiso Motors (para leer).pdf" ..
 ```
 
-`revisar.py` corre 34 reglas sobre las 51 publicaciones y los días: gancho escrito en el cuadro 0 y de hasta 8 palabras, una sola promesa que se paga al final,
+`revisar.py` corre 35 reglas sobre las 51 publicaciones y los días: gancho escrito en el cuadro 0 y de hasta 8 palabras, una sola promesa que se paga al final,
 ritmo de la voz, nombre del auto tarde (también en lo que se ve de la descripción antes del "más"), un solo pedido comercial, legal, lo honesto dicho en voz alta,
 cada número con fuente o "estimado", palabra clave única y la misma en fijado, descripción y WhatsApp, legal en cada placa con precio, página de condiciones antes de la primera pieza con precio, descripción que entra en Instagram, títulos de carrusel que entran en la placa, temas y datos que no se repiten en menos de 7 días, carga de grabación y de edición por día, entre otras.
 Si marca una falla, se corrige el guion o el plan (no la regla) y se vuelve a correr.

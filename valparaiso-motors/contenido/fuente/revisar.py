@@ -254,6 +254,11 @@ def revisar():
         for c in re.findall(r"código (\w+)", extra.get("historia", "")):
             if c not in codigos:
                 falla(gid, "R34 código de historia", f"{c} no es una palabra del calendario")
+    # R35 · ninguna pieza de venta sin una persona en cámara (el reel sin cara y el carrusel sin personas trajeron 0 consultas)
+    for fecha, hora, formato, gid, extra in P.PUBLICA:
+        g = C.GUION[gid]
+        if g["objetivo"] == "Vender" and not gid.startswith("CAR") and not re.search(r"vendedor|dueño|jefe|técnico|equipo|tasador", g["aparece"], re.I):
+            falla(gid, "R35 sin persona", f"pieza de venta sin nadie en cámara: {g['aparece']}")
     # R26 · una sola salida fuera del local por día de grabación
     for f, items in P.GRABA.items():
         fuera = [gid for gid, nota in items if gid != "—" and re.search(r"campo|corralón|viaje|cochera real|electricista", (nota + " " + C.GUION[gid]["tomas"]).lower())]

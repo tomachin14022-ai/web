@@ -422,7 +422,9 @@ for f in dias():
     edita = []
     for gid, pub in EDITA.get(f, []):
         g = GUION[gid]
-        cuando = f" · sale el {DIAS[pub.weekday()].lower()} {pub.strftime('%d/%m')}"
+        es_plan_b = any(x[3] != gid and x[4].get("plan_b") == gid and x[0] == pub for x in P.PUBLICA)
+        cuando = (f" · PLAN B del {DIAS[pub.weekday()].lower()} {pub.strftime('%d/%m')} (sale solo si no se puede publicar la pieza principal)" if es_plan_b
+                  else f" · sale el {DIAS[pub.weekday()].lower()} {pub.strftime('%d/%m')}")
         if gid.startswith("CAR"):
             como = ("armar en Canva a 1080x1350: fondo papel, GRANDE en Inter Black (90–110 px, tinta #151415, la palabra clave de cada placa en bordó #801628), "
                     "interlineado del GRANDE 1,05 o más (si no, las tildes de '¿CUÁL' tocan la línea de arriba); CHICO en Inter SemiBold (40–48 px), LETRA CHICA de 28 px o más; "
