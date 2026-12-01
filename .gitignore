@@ -4,3 +4,6 @@ fit-and-fun/prospectos/
 
 # Caché de Python
 __pycache__/
+
+# Páginas descargadas para medir videos (HTML de terceros): no se suben
+research_notes/**/raw_*/
