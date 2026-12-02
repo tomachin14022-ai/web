@@ -2,6 +2,13 @@
 
 **Valparaiso Motors · 02/12/2026**
 
+> **Actualización del 02/12 (más tarde): no publicar los Carruseles 1 y 2 como están.**
+> - **Reglas nuevas del Dueño:** sin el formato "lo honesto", y sin repuestos, reventa, posventa, confiabilidad ni taller oficial. El Carrusel 1 es de repuestos, y el 2 tiene reventa y service.
+> - **Además, un error mío:** la placa 8 del Carrusel 1 y el mito 4 del Carrusel 2 daban a entender que tenemos taller oficial. La planilla dice que **no se diga "taller oficial Changan" (en Córdoba es City Drive)**. Esas dos placas no se usan.
+> - **El Carrusel 3 sirve** si la placa 8 deja de llamarse "LO HONESTO" y pasa a ser una placa común con la misma frase.
+> - **En las demás propuestas** de este documento, la placa "LO HONESTO" se saca o pasa a ser una placa común.
+> - **Los 3 reels de prueba vigentes** están en `3 reels de prueba (demostración, cuenta y juego).md`.
+
 **Qué versión audité:** la planilla que adjuntaste, la del 30/11. Tiene D06 el 2/12, D01 el 7/12 y E08 el 12/12, y las palabras clave LUZ, ENERO y COCHERA. Leí las 51 piezas fila por fila, con el guion completo de cada una.
 
 **Cómo leer las siglas:**
